@@ -1,1 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invitación Najhla – Acuarela Romántica</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
 
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --romantic-bg:      #fdf3f6;
+      --romantic-text:    #3d3431;
+      --romantic-primary: #d96b7e;
+      --romantic-soft:    #f9eae7;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(135deg, #f7c5d0 0%, #f9a8bc 40%, #f4b8c8 70%, #fbd0dc 100%);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 40px 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    #strawberry-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .invitation-card {
+      max-width: 430px;
+      width: 100%;
+      border-radius: 24px;
+      padding: 36px 30px 40px;
+      box-shadow: 0 30px 70px rgba(180,60,90,0.22), 0 8px 24px rgba(0,0,0,0.08);
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+      background-color: var(--romantic-bg);
+      color: var(--romantic-text);
+      text-align: center;
+      background-image:
+        radial-gradient(circle at 10% 10%,  rgba(255,182,193,0.28) 0%, transparent 50%),
+        radial-gradient(circle at 90% 80%,  rgba(253,220,220,0.30) 0%, transparent 60%),
+        radial-gradient(circle at 50% 40%,  rgba(255,240,243,0.50) 0%, transparent 70%);
+    }
+
+    .invitation-card::before {
+      content: '✿';
+      position: absolute; top: 15px; left: 20px;
+      font-size: 1.8rem; color: rgba(217,107,126,0.22);
+    }
+    .invitation-card::after {
+      content: '✿';
+      position: absolute; bottom: 15px; right: 20px;
+      font-size: 1.8rem; color: rgba(217,107,126,0.22);
+    }
+
+    .inner-frame {
+      border: 1px solid rgba(217,107,126,0.14);
+      border-radius: 16px;
+      padding: 28px 18px;
+    }
+
+    .bow-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 4px;
+      filter: drop-shadow(0 3px 8px rgba(217,107,126,0.22));
+      animation: sway 5s ease-in-out infinite alternate;
+    }
+    @keyframes sway {
+      0%   { transform: rotate(-1.5deg); }
+      100% { transform: rotate( 1.5deg); }
+    }
+
+    .guest-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: #9c847d;
+      margin-bottom: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .name-calligraphy {
+      font-family: 'Pinyon Script', cursive;
+      font-size: 5.2rem;
+      color: var(--romantic-primary);
+      line-height: 0.85;
+      margin-bottom: 18px;
+      text-shadow: 1px 1px 0 rgba(255,255,255,0.8);
+    }
+
+    .strawberry-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin: 4px 0 20px;
+    }
+    .strawberry-line {
+      height: 1px;
+      width: 55px;
+      background: linear-gradient(to right, transparent, rgba(217,107,126,0.35), transparent);
+    }
+    .strawberry-1 {
+      filter: drop-shadow(0 4px 8px rgba(217,107,126,0.25));
+      animation: floatup 3.5s ease-in-out infinite;
+    }
+    @keyframes floatup {
+      0%,100% { transform: translateY(0)   scale(1);    }
+      50%      { transform: translateY(-6px) scale(1.03); }
+    }
+
+    .celebration-badge {
+      display: inline-block;
+      background: rgba(217,107,126,0.08);
+      border: 1px solid rgba(217,107,126,0.2);
+      padding: 6px 18px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--romantic-primary);
+      margin-bottom: 22px;
+      font-weight: 600;
+    }
+
+    .message-body {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      line-height: 1.78;
+      color: #5a4f4c;
+      margin-bottom: 28px;
+    }
+
+    .romantic-date-display {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 28px;
+    }
+    .date-side {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #9c847d;
+      border-top: 1px solid rgba(0,0,0,0.1);
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+      padding: 5px 0;
+      width: 72px;
+    }
+    .date-center {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.6rem;
+      font-weight: 400;
+      line-height: 1;
+      color: var(--romantic-primary);
+    }
+
+    .romantic-details-list { text-align: center; margin-bottom: 4px; }
+    .romantic-item {
+      margin-bottom: 18px;
+      position: relative;
+      padding-bottom: 8px;
+    }
+    .romantic-item:not(:last-child)::after {
+      content: '·';
+      position: absolute; bottom: -8px; left: 50%;
+      transform: translateX(-50%);
+      color: rgba(0,0,0,0.15);
+      font-size: 1.2rem;
+    }
+    .romantic-item h5 {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #9c847d;
+      margin-bottom: 3px;
+    }
+    .romantic-item p {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--romantic-text);
+      font-weight: 600;
+    }
+
+    /* ── DIRECCIONES ── */
+    .address-block {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .address-item {
+      background: rgba(217,107,126,0.05);
+      border: 1px solid rgba(217,107,126,0.15);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .address-item h6 {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--romantic-primary);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .address-item p {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.88rem;
+      color: #5a4f4c;
+      line-height: 1.55;
+      font-weight: 400;
+    }
+
+    /* ── BOTÓN WHATSAPP ── */
+    .actions-area {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .web-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 24px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-decoration: none;
+      border-radius: 50px;
+      transition: all 0.3s cubic-bezier(0.165,0.84,0.44,1);
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .btn-secondary {
+      background: #fff;
+      color: var(--romantic-primary);
+      border: 1px solid rgba(217,107,126,0.25);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    }
+    .btn-secondary:hover {
+      background: var(--romantic-soft);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="strawberry-canvas"></canvas>
+
+  <div class="invitation-card">
+    <div class="inner-frame">
+
+      <!-- MOÑO -->
+      <div class="bow-wrapper">
+        <svg width="148" height="84" viewBox="0 0 160 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M75 45C30 10 10 30 15 55C20 75 55 65 75 45Z" fill="#f2a0b5" stroke="#c9607a" stroke-width="2.5"/>
+          <circle cx="35" cy="45" r="2.5" fill="#fff" opacity="0.65"/>
+          <circle cx="55" cy="55" r="2.5" fill="#fff" opacity="0.65"/>
+          <path d="M85 45C130 10 150 30 145 55C140 75 105 65 85 45Z" fill="#f2a0b5" stroke="#c9607a" stroke-width="2.5"/>
+          <circle cx="125" cy="45" r="2.5" fill="#fff" opacity="0.65"/>
+          <circle cx="105" cy="55" r="2.5" fill="#fff" opacity="0.65"/>
+          <path d="M70 50C60 70 45 85 40 85" stroke="#c9607a" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M90 50C100 70 115 85 120 85" stroke="#c9607a" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="80" cy="45" r="13" fill="#d96b7e" stroke="#c9607a" stroke-width="1.8"/>
+          <path d="M73 38C76 34 84 34 87 38C84 39 76 39 73 38Z" fill="#a8d8a8"/>
+          <circle cx="76" cy="44" r="1" fill="#fff" opacity="0.8"/>
+          <circle cx="84" cy="44" r="1" fill="#fff" opacity="0.8"/>
+          <circle cx="80" cy="50" r="1" fill="#fff" opacity="0.8"/>
+        </svg>
+      </div>
+
+      <p class="guest-text">Nuestra dulce niña</p>
+      <h1 class="name-calligraphy">Najhla</h1>
+
+      <!-- NÚMERO 1 FRESA -->
+      <div class="strawberry-row">
+        <div class="strawberry-line"></div>
+        <div class="strawberry-1">
+          <svg width="50" height="70" viewBox="0 0 110 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M40 35H62V135C62 142 55 145 45 145C35 145 32 140 32 132V55L20 62C15 65 10 60 12 52L28 38C32 35 36 35 40 35Z"
+                  fill="#d96b7e" stroke="#c9607a" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M18 42C25 35 35 38 42 22C48 38 58 35 65 40C60 48 50 45 42 48C34 45 24 48 18 42Z"
+                  fill="#a8d8a8" stroke="#7cb87c" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M42 22C42 15 45 10 50 8" stroke="#7cb87c" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="48"  cy="65"  r="2.2" fill="#fce4ec" opacity="0.9"/>
+            <circle cx="36"  cy="80"  r="2.2" fill="#fce4ec" opacity="0.9"/>
+            <circle cx="52"  cy="95"  r="2.2" fill="#fce4ec" opacity="0.9"/>
+            <circle cx="45"  cy="115" r="2.2" fill="#fce4ec" opacity="0.9"/>
+            <circle cx="55"  cy="130" r="2.2" fill="#fce4ec" opacity="0.9"/>
+            <circle cx="28"  cy="58"  r="1.8" fill="#fce4ec" opacity="0.9"/>
+          </svg>
+        </div>
+        <div class="strawberry-line"></div>
+      </div>
+
+      <div class="celebration-badge">Primer añito &amp; Bautizo</div>
+
+      <p class="message-body">
+        Hay momentos en la vida que son irrepetibles,<br>
+        pero compartirlos con las personas<br>
+        que más queremos los hace inolvidables.
+      </p>
+
+      <div class="romantic-date-display">
+        <div class="date-side">Julio</div>
+        <div class="date-center">04</div>
+        <div class="date-side">Sábado</div>
+      </div>
+
+      <div class="romantic-details-list">
+        <div class="romantic-item">
+          <h5>Ceremonia Religiosa</h5>
+          <p>1:00 pm</p>
+        </div>
+        <div class="romantic-item">
+          <h5>Celebración en Salón</h5>
+          <p>3:00 pm</p>
+        </div>
+      </div>
+
+      <!-- DIRECCIONES -->
+      <div class="address-block">
+        <div class="address-item">
+          <h6>⛪ Iglesia</h6>
+          <p>Av. Tlaloc 121-MZ 003, Axotlan<br>54710 Cuautitlán Izcalli, Méx.</p>
+        </div>
+        <div class="address-item">
+          <h6>🎉 Fiesta</h6>
+          <p>Axayacatl 65, Axotlan<br>54719 Axotlán, Méx.</p>
+        </div>
+      </div>
+
+      <!-- SOLO BOTÓN WHATSAPP -->
+      <div class="actions-area">
+        <a href="https://wa.me/5215627616286?text=Hola!+Confirmo+mi+asistencia+al+festejo+de+Najhla" target="_blank" class="web-btn btn-secondary">
+          💌 Confirmar Presencia
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('strawberry-canvas');
+    const ctx    = canvas.getContext('2d');
+
+    function resize() {
+      canvas.width  = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    function makeStrawberryImage(size, alpha) {
+      const s = size;
+      const svgStr = `
+        <svg xmlns="http://www.w3.org/2000/svg"
+             width="${s}" height="${Math.round(s*110/100)}"
+             viewBox="0 0 100 110">
+          <path d="M50 100 C20 80 5 60 5 42 C5 25 18 15 32 18 C38 20 44 24 50 30 C56 24 62 20 68 18 C82 15 95 25 95 42 C95 60 80 80 50 100Z"
+                fill="rgba(217,107,126,${alpha})" stroke="rgba(185,75,95,${alpha*0.7})" stroke-width="1.5"/>
+          <circle cx="35" cy="45" r="2.5" fill="rgba(252,228,236,${alpha})"/>
+          <circle cx="50" cy="38" r="2.5" fill="rgba(252,228,236,${alpha})"/>
+          <circle cx="65" cy="45" r="2.5" fill="rgba(252,228,236,${alpha})"/>
+          <circle cx="30" cy="62" r="2.2" fill="rgba(252,228,236,${alpha})"/>
+          <circle cx="45" cy="58" r="2.2" fill="rgba(252,228,236,${alpha})"/>
+          <circle cx="60" cy="60" r="2.2" fill="rgba(252,228,236,${alpha})"/>
+          <circle cx="72" cy="62" r="2"   fill="rgba(252,228,236,${alpha})"/>
+          <circle cx="38" cy="76" r="2"   fill="rgba(252,228,236,${alpha})"/>
+          <circle cx="53" cy="76" r="2"   fill="rgba(252,228,236,${alpha})"/>
+          <circle cx="65" cy="77" r="1.8" fill="rgba(252,228,236,${alpha})"/>
+          <path d="M32 18 C28 5 42 2 50 12 C58 2 72 5 68 18 C62 14 56 12 50 14 C44 12 38 14 32 18Z"
+                fill="rgba(120,190,120,${alpha})" stroke="rgba(80,155,80,${alpha*0.7})" stroke-width="1"/>
+          <line x1="50" y1="12" x2="50" y2="2" stroke="rgba(80,155,80,${alpha})" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="38" cy="38" rx="7" ry="5" fill="rgba(255,255,255,${alpha*0.35})" transform="rotate(-20,38,38)"/>
+        </svg>`;
+      const blob = new Blob([svgStr], {type:'image/svg+xml'});
+      const url  = URL.createObjectURL(blob);
+      const img  = new Image();
+      img.src    = url;
+      return img;
+    }
+
+    const VARIANTS = [];
+    const sizes   = [16, 22, 28, 34, 42, 20, 26, 36];
+    const alphas  = [0.22, 0.30, 0.38, 0.45, 0.32, 0.20, 0.35, 0.28];
+    for (let i = 0; i < sizes.length; i++) {
+      VARIANTS.push(makeStrawberryImage(sizes[i], alphas[i]));
+    }
+
+    const TOTAL = 70;
+    const particles = [];
+
+    function randomParticle(fromTop) {
+      const vi = Math.floor(Math.random() * VARIANTS.length);
+      const s  = sizes[vi];
+      return {
+        x:      Math.random() * window.innerWidth,
+        y:      fromTop ? -s * 2 - Math.random() * window.innerHeight
+                        : -s - Math.random() * window.innerHeight,
+        vy:     0.6 + Math.random() * 1.1,
+        vx:     (Math.random() - 0.5) * 0.5,
+        rot:    Math.random() * Math.PI * 2,
+        rotV:   (Math.random() - 0.5) * 0.018,
+        img:    VARIANTS[vi],
+        w:      s,
+        h:      Math.round(s * 150 / 110),
+        swing:  Math.random() * Math.PI * 2,
+        swingS: 0.008 + Math.random() * 0.012,
+        swingA: 0.4 + Math.random() * 0.9,
+      };
+    }
+
+    for (let i = 0; i < TOTAL; i++) {
+      const p = randomParticle(false);
+      p.y = -p.h + Math.random() * (window.innerHeight + p.h);
+      particles.push(p);
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.y     += p.vy;
+        p.swing += p.swingS;
+        p.x     += p.vx + Math.sin(p.swing) * p.swingA;
+        p.rot   += p.rotV;
+
+        if (p.x > canvas.width  + p.w) p.x = -p.w;
+        if (p.x < -p.w * 2)            p.x = canvas.width + p.w;
+
+        if (p.y > canvas.height + p.h + 10) {
+          const fresh = randomParticle(true);
+          Object.assign(p, fresh);
+        }
+
+        ctx.save();
+        ctx.translate(p.x + p.w / 2, p.y + p.h / 2);
+        ctx.rotate(p.rot);
+        if (p.img.complete) {
+          ctx.drawImage(p.img, -p.w / 2, -p.h / 2, p.w, p.h);
+        }
+        ctx.restore();
+      });
+      requestAnimationFrame(animate);
+    }
+
+    let loaded = 0;
+    VARIANTS.forEach(img => {
+      img.onload = () => { loaded++; if (loaded === VARIANTS.length) animate(); };
+      if (img.complete) { loaded++; if (loaded === VARIANTS.length) animate(); }
+    });
+  </script>
+
+</body>
+</html>
